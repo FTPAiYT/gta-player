@@ -1,0 +1,10 @@
+runtime/
+__pycache__/
+*.pyc
+agent/runs/*
+!agent/runs/routines.json
+*.zip
+*.log
+.env
+.env.*
+auth.json

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>GTA Live — Transcript replay</title>
+<style>
+:root{--bg:#10191c;--surface:#192529;--panel:#162125;--line:#344247;--ink:#eff4ef;--muted:#acb9b9;--quiet:#92a3a5;--mint:#96e5cb;--pink:#f3afbe;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;--sans:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;font-family:var(--sans);color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button{color:inherit}button:disabled{opacity:.34;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button,select{touch-action:manipulation}button{border:0;background:none}h1,h2,p{margin:0}button,select{border-radius:7px}::selection{background:#466e60;color:white}
+.shell{max-width:1632px;margin:0 auto;padding:0 clamp(18px,3.2vw,58px)}
+.top{height:78px;display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--line)}.brand{font-size:24px;font-weight:740;letter-spacing:-1.3px;white-space:nowrap}.brandmark{height:27px;width:33px;border:2px solid var(--mint);border-radius:7px;display:grid;place-items:center;font:700 16px/1 var(--mono);color:var(--mint);letter-spacing:-2px;padding-right:2px}.mode{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:15px}.spacer{flex:1}.topdate{font-size:13px;color:var(--muted)}
+.control{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:630;line-height:1;background:#26353a;border:1px solid #425459;padding:11px 14px}.control:hover:not(:disabled),.iconbtn:hover:not(:disabled){background:#324449}.expand{font:22px/.7 var(--mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:clamp(18px,2vw,34px);align-items:start;padding:clamp(24px,3.2vh,45px) 0 28px}
+.player{min-width:0}.stage{container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px;isolation:isolate}
+.banner{isolation:isolate;position:relative;min-height:180px;height:clamp(180px,14vw,245px);display:flex;align-items:flex-end;background:#263737;overflow:hidden}
+.banner img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;filter:saturate(.81)}
+.banner::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(16,29,29,.97) 1%,rgba(16,29,29,.78) 32%,rgba(16,29,29,.10) 73%),linear-gradient(to top,rgba(16,29,29,.6),transparent 55%)}
+.bannerCopy{padding:26px clamp(23px,3cqw,52px)}.chapter{display:flex;align-items:center;gap:9px;color:#d3ece3;font-size:13px;font-weight:600}.chapter::before{content:"";width:19px;height:2px;background:var(--mint)}.banner h1{font-size:clamp(54px,8.3cqw,120px);line-height:.99;letter-spacing:-.062em;font-weight:800;margin:10px 0 8px}
+.subtitle{color:#eff2e9;font-size:clamp(15px,2cqw,26px);font-weight:500}
+.speech{display:flex;flex-direction:column;justify-content:center;min-height:clamp(235px,19.5vw,335px);padding:clamp(24px,4.5cqw,65px);flex:1;border-top:1px solid #35443f}
+.byline{display:flex;align-items:center;gap:10px;color:var(--mint);font-size:clamp(15px,2cqw,25px);font-weight:650}.byline::before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%;flex:none}.byline time{font:500 clamp(12px,1.7cqw,21px)/1.2 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.025em;margin-left:4px;padding-left:14px;border-left:1px solid #4b655e}
+.statement{font-size:clamp(25px,4.45cqw,66px);line-height:1.21;letter-spacing:-.035em;font-weight:545;white-space:pre-line;overflow-wrap:anywhere;margin-top:19px;max-width:34em}.statement.long{font-size:clamp(23px,3.45cqw,54px)}.statement strong{font-weight:740}
+.context{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);min-height:72px;padding:14px clamp(23px,3.4cqw,54px);background:#152024}.pin{position:relative;flex:none;width:14px;height:14px;border:2px solid var(--pink);border-radius:50% 50% 50% 2px;transform:rotate(-45deg);margin:0 4px 4px 0}.pin::after{content:"";width:3px;height:3px;position:absolute;left:3.5px;top:3.5px;background:var(--pink);border-radius:50%}
+.objectiveLabel{font-size:12px;color:var(--muted);margin-bottom:3px}.objective{font-size:clamp(15px,1.95cqw,26px);font-weight:550;line-height:1.3}
+.transport{padding:20px 2px 0}.seekline,.buttons,.sidehead,.chapHead,.rowhead{display:flex;align-items:center}.seekline{gap:14px}.counter{font:12px/1.2 var(--mono);white-space:nowrap;color:var(--muted)}
+input[type=range]{flex:1;min-width:40px;accent-color:var(--mint);cursor:pointer;height:18px;margin:0}.buttons{gap:7px;margin-top:13px}.iconbtn{width:35px;height:37px;display:grid;place-items:center;color:#d9e3df}.play{background:var(--mint);color:#10231f;border-color:var(--mint);min-width:100px;padding:11px 15px}.play:hover:not(:disabled){background:#b3f6dc}
+.triangle{height:0;width:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor}.pausedicon{width:9px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}.arrow{width:10px;height:10px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}.prev .arrow{transform:rotate(-135deg)}
+select{color:var(--muted);background:var(--bg);border:1px solid var(--line);font-size:13px;padding:8px 9px}.tip{margin-top:17px;color:var(--quiet);font-size:12px;line-height:1.6}kbd{font:11px var(--mono);color:#c1d0d0;border:1px solid #3a4b50;padding:1px 4px;border-radius:3px}
+.feed{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.sidehead{justify-content:space-between;padding:21px 20px 13px}.sidehead h2{font-size:23px;line-height:1.2;font-weight:670;letter-spacing:-.8px}.entryCount{font:12px var(--mono);color:var(--quiet)}
+.filters{display:flex;gap:3px;padding:3px;background:#0f181b;border:1px solid #304043;border-radius:8px;margin:0 20px 16px}.filters button{flex:1;color:var(--muted);font-size:13px;font-weight:600;padding:7px 5px}.filters button[aria-pressed=true]{background:#314440;color:#bcf3dc}.filters button:hover{color:var(--ink)}
+.list{border-top:1px solid var(--line);min-height:200px;max-height:clamp(360px,65vh,740px);overflow-y:auto;scrollbar-color:#465853 transparent;scrollbar-width:thin}
+.chapHead{font-size:12px;font-weight:600;gap:11px;color:#a4b6b6;padding:15px 19px 9px}.chapNo{font:11px var(--mono);color:#94a5a3}.chapHead::after{content:"";height:1px;flex:1;background:#334144}.entry{width:100%;display:block;position:relative;text-align:left;border-radius:0;padding:11px 19px 12px 20px}.entry:hover{background:#202e32}.entry[aria-current=true]{background:#263a38;box-shadow:inset 3px 0 var(--mint)}.rowhead{gap:9px;color:var(--mint);font-size:12px;font-weight:600}.rowhead time{font:11px var(--mono);color:var(--quiet)}.entry[aria-current=true] time{color:#afd7c9}.rowtext{display:block;font-size:14px;line-height:1.5;color:#d8e2df;margin-top:4px;white-space:pre-line}.entry[data-kind=Objective] .rowhead{color:var(--pink)}.entry[data-kind=Session] .rowhead,.entry[data-kind="Saved note"] .rowhead{color:#bdcacc}.entry:focus-visible{outline-offset:-4px}
+#exit{display:none}.recording{background:#0e181b}.recording .shell{padding:0;max-width:none}.recording .top,.recording .feed,.recording .transport{display:none}.recording .layout{padding:0;display:block}.recording .player{height:100dvh;display:grid;place-items:center}.recording .stage{border:0;border-radius:0;width:min(100vw,177.778dvh);height:min(100dvh,56.25vw)}.recording .banner{min-height:0;height:36%;flex:none}.recording .bannerCopy{padding:2.6cqw 5.4cqw}.recording .banner h1{font-size:7.1cqw;margin:1cqw 0 .55cqw}.recording .chapter{font-size:1.45cqw}.recording .subtitle{font-size:1.9cqw}.recording .speech{min-height:0;padding:2cqw 5.4cqw}.recording .statement{margin-top:1.4cqw;font-size:4cqw}.recording .statement.long{font-size:3.05cqw}.recording .context{min-height:0;padding:1.45cqw 5.4cqw;flex:none;gap:1.5cqw}.recording .objectiveLabel{font-size:1.25cqw}.recording .byline{font-size:1.8cqw}.recording .byline time{font-size:1.45cqw}.recording .objective{font-size:1.85cqw}
+.recording #stage:focus{outline:0}.recording .chapter::before{content:"GTA Live";width:auto;height:auto;background:none;padding-right:.8em;margin-right:.1em;border-right:1px solid #81978e;color:var(--mint)}
+.recording #exit{position:fixed;top:12px;right:12px;display:flex;opacity:0;transition:opacity .15s}.recording #exit:hover,.recording #exit:focus-visible,.recording.show-exit #exit{opacity:1}
+@media(min-width:1500px){.list{max-height:68vh}.sidehead,.entry,.chapHead{padding-left:25px;padding-right:25px}.rowtext{font-size:16px}}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.list{max-height:470px}.top{height:66px}.banner{height:190px}.speech{min-height:210px}.sidehead{padding-top:16px}.topdate{display:none}}
+@media(max-width:490px){.shell{padding:0 12px}.top{gap:8px}.brand{font-size:21px}.brandmark{width:26px;height:23px;font-size:14px}.mode{padding-left:8px;font-size:12px}.top .control{font-size:12px;padding:9px}.layout{padding-top:15px}.banner{height:155px;min-height:0}.speech{padding:22px;min-height:195px}.tip{font-size:11px}}
+@media(max-aspect-ratio:1/1){.recording .stage{width:100vw;height:auto;min-height:min(90dvh,160vw)}.recording .banner{min-height:36vw}.recording .speech{padding:7vw 6vw}.recording .statement,.recording .statement.long{font-size:6.3vw}.recording .byline,.recording .subtitle,.recording .objective{font-size:4vw}.recording .byline time,.recording .objectiveLabel,.recording .chapter{font-size:3vw}.recording .context{padding:4vw 6vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="shell">
+  <header class="top"><span class="brandmark" aria-hidden="true">›_</span><span class="brand">GTA Live</span><span class="mode">Replay</span><span class="spacer"></span><span class="topdate" id="date"></span><button class="control" id="record"><span class="expand" aria-hidden="true">⛶</span>Recording view</button></header>
+  <main class="layout">
+    <section class="player" aria-label="Replay player">
+      <div class="stage" id="stage" tabindex="-1">
+        <div class="banner"><img id="art" alt=""><div class="bannerCopy"><p class="chapter" id="chapter"></p><h1 id="title"></h1><p id="subtitle" class="subtitle"></p></div></div>
+        <div class="speech"><p class="byline"><span id="speaker"></span><time id="time"></time></p><p id="quote" class="statement"></p></div>
+        <div class="context"><span class="pin" aria-hidden="true"></span><div><p id="objectiveLabel" class="objectiveLabel">Game objective</p><p class="objective" id="objective"></p></div></div>
+      </div>
+      <div class="transport">
+        <div class="seekline"><input type="range" id="seek" min="0" value="0" step="1" aria-label="Replay position"><span id="counter" class="counter"></span></div>
+        <div class="buttons"><button id="prev" class="iconbtn prev" title="Previous (left arrow)" aria-label="Previous entry"><span class="arrow"></span></button><button id="play" class="control play"><span id="playIcon" class="triangle" aria-hidden="true"></span><span id="playLabel">Play</span></button><button id="next" class="iconbtn" title="Next (right arrow)" aria-label="Next entry"><span class="arrow"></span></button><span class="spacer"></span><select id="pace" aria-label="Playback timing" title="Playback timing"><option value="reading">Reading pace</option><option value="recorded">Recorded timing</option></select></div>
+        <p class="tip"><kbd>←</kbd> <kbd>→</kbd> Step through entries &nbsp; <kbd>Space</kbd> Play or pause &nbsp; <kbd>Esc</kbd> Leave recording view</p>
+      </div>
+    </section>
+    <aside class="feed" aria-label="Transcript"><div class="sidehead"><h2>Transcript</h2><span id="count" class="entryCount"></span></div>
+      <div class="filters" role="group" aria-label="Entries to show and play"><button id="updates" aria-pressed="true">Astra updates</button><button id="all" aria-pressed="false">All entries</button></div>
+      <nav class="list" id="list" aria-label="Transcript entries"></nav>
+    </aside>
+  </main>
+</div>
+<button id="exit" class="control">Exit recording view</button>
+<script id="data" type="application/json">__REPLAY_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const byId = id => document.getElementById(id);
+const entries = data.entries;
+const sessions = data.sessions;
+const list = byId("list");
+const seek = byId("seek");
+let visible = [], selected = 0, astraOnly = true, playing = false, timer = 0, exitTimer = 0;
+let activeButton, artSession = -1;
+const opening = sessions.map((_, i) => entries.find(e => e.session === i && e.kind === "Objective")?.text);
+const goals = [];
+let lastSession = -1, goal = "";
+for (const entry of entries) {
+  if (entry.session !== lastSession) goal = "";
+  if (entry.kind === "Objective") goal = entry.text;
+  goals.push(goal);
+  lastSession = entry.session;
+}
+function format(node, text) {
+  node.replaceChildren();
+  for (const part of text.split(/(\*\*[\s\S]+?\*\*)/g)) {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const bold = document.createElement("strong");
+      bold.textContent = part.slice(2,-2);
+      node.append(bold);
+    } else node.append(document.createTextNode(part));
+  }
+}
+function renderList() {
+  const fragment = document.createDocumentFragment();
+  let chapter = -1;
+  for (const i of visible) {
+    const e = entries[i];
+    if (chapter !== e.session) {
+      chapter = e.session;
+      const head = document.createElement("h3");
+      head.className = "chapHead";
+      const number = document.createElement("span");
+      number.className = "chapNo"; number.textContent = String(chapter+1).padStart(2,"0");
+      head.style.margin = "0";
+      head.append(number, document.createTextNode(sessions[chapter].name));
+      fragment.append(head);
+    }
+    const row = document.createElement("button");
+    row.className = "entry"; row.dataset.index = i; row.dataset.kind = e.kind;
+    const meta = document.createElement("span"), time = document.createElement("time");
+    meta.className = "rowhead"; time.textContent = e.time; meta.append(time, document.createTextNode(e.kind));
+    const body = document.createElement("span"); body.className = "rowtext"; format(body,e.text);
+    row.append(meta, body); fragment.append(row);
+  }
+  list.replaceChildren(fragment);
+}
+function render() {
+  const i = visible[selected], e = entries[i], s = sessions[e.session];
+  byId("chapter").textContent = "Session " + (e.session + 1) + " of " + sessions.length;
+  byId("subtitle").textContent = s.name;
+  if (artSession !== e.session) {
+    const art = byId("art"); art.hidden = !s.art;
+    if (s.art) art.src = s.art; else art.removeAttribute("src");
+    artSession = e.session;
+  }
+  byId("speaker").textContent = e.kind; byId("time").textContent = e.time;
+  const quote = byId("quote"); format(quote,e.text); quote.classList.toggle("long",e.text.length > 155);
+  byId("objectiveLabel").textContent = goals[i] ? "Game objective" : "Opening objective";
+  byId("objective").textContent = goals[i] || opening[e.session] || "Free roam";
+  seek.max = visible.length - 1; seek.value = selected;
+  const pos = (selected+1) + " / " + visible.length;
+  byId("counter").textContent = (astraOnly ? "Update " : "Entry ") + pos;
+  seek.setAttribute("aria-valuetext",pos + ", " + e.time);
+  byId("prev").disabled = selected === 0; byId("next").disabled = selected === visible.length-1;
+  byId("playLabel").textContent = playing ? "Pause" : "Play";
+  byId("playIcon").className = playing ? "pausedicon" : "triangle";
+  byId("play").setAttribute("aria-label",playing ? "Pause replay" : "Play replay");
+  byId("count").textContent = visible.length + (astraOnly ? " updates" : " entries");
+  if (activeButton) activeButton.removeAttribute("aria-current");
+  activeButton = list.querySelector('[data-index="'+i+'"]');
+  activeButton.setAttribute("aria-current","true");
+  if (!document.body.classList.contains("recording")) {
+    const row = activeButton.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (row.top < box.top) list.scrollTop += row.top - box.top;
+    else if (row.bottom > box.bottom) list.scrollTop += row.bottom - box.bottom;
+  }
+}
+function stopPlay() { clearTimeout(timer); playing = false; }
+function changeFilter(only) {
+  const old = visible[selected] ?? 0;
+  stopPlay(); astraOnly = only;
+  visible = entries.map((_,i)=>i).filter(i=>!only || entries[i].kind === "Astra");
+  let pos = visible.findIndex(i=>i >= old);
+  selected = pos === -1 ? visible.length-1 : pos;
+  byId("updates").setAttribute("aria-pressed",String(only)); byId("all").setAttribute("aria-pressed",String(!only));
+  renderList(); render();
+}
+function go(pos) {
+  stopPlay(); selected = Math.max(0,Math.min(visible.length-1,pos)); render();
+}
+function clockOf(e) {
+  return Date.parse(sessions[e.session].date + "T" + e.time + "Z");
+}
+function schedule() {
+  clearTimeout(timer);
+  if (!playing) return;
+  if (selected >= visible.length-1) { stopPlay(); render(); return; }
+  const e = entries[visible[selected]], next = entries[visible[selected+1]];
+  const delay = byId("pace").value === "recorded" ? Math.max(200,clockOf(next)-clockOf(e)) :
+    Math.min(22000,Math.max(5200,1500 + e.text.trim().split(/\s+/).length * 365));
+  timer = setTimeout(()=>{ selected++; render(); schedule(); },delay);
+}
+function togglePlay() {
+  if (playing) stopPlay();
+  else { if (selected === visible.length-1) selected = 0; playing = true; }
+  render(); schedule();
+}
+byId("updates").onclick = ()=>changeFilter(true); byId("all").onclick = ()=>changeFilter(false);
+byId("prev").onclick = ()=>go(selected-1); byId("next").onclick = ()=>go(selected+1);
+byId("play").onclick = togglePlay; seek.oninput = ()=>go(Number(seek.value)); byId("pace").onchange = schedule;
+list.onclick = ev=>{const row=ev.target.closest(".entry"); if(row) go(visible.indexOf(Number(row.dataset.index)));};
+function revealExit() {
+  if (!document.body.classList.contains("recording")) return;
+  document.body.classList.add("show-exit");
+  clearTimeout(exitTimer); exitTimer=setTimeout(()=>document.body.classList.remove("show-exit"),1600);
+}
+function leaveView() {
+  document.body.classList.remove("recording","show-exit");
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  byId("record").focus({preventScroll:true}); render();
+}
+byId("record").onclick = ()=>{
+  document.body.classList.add("recording"); byId("stage").focus({preventScroll:true});
+  if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+  revealExit();
+};
+byId("exit").onclick = leaveView;
+document.addEventListener("fullscreenchange",()=>{if (!document.fullscreenElement && document.body.classList.contains("recording")) leaveView();});
+document.addEventListener("pointermove",revealExit);
+document.addEventListener("keydown",ev=>{
+  if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  if (ev.key === "Escape" && document.body.classList.contains("recording")) {leaveView();return;}
+  if (ev.target.matches?.("input,select,textarea")) return;
+  if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {ev.preventDefault();go(selected+(ev.key === "ArrowRight"?1:-1));}
+  else if (ev.code === "Space" && !ev.target.closest?.("button")) {ev.preventDefault();if(!ev.repeat)togglePlay();}
+});
+byId("title").textContent = data.title; byId("date").textContent = data.date;
+document.title = data.title + " — GTA Live Replay"; changeFilter(true);
+</script>
+</html>
